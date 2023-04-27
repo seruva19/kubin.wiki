@@ -1,5 +1,3 @@
-## Local installation (Windows 10, Python 3.10, PowerShell)
-
 ```
 git clone https://github.com/seruva19/kubin
 cd kubin

@@ -1,1 +1,3 @@
-Welcome to the kubin wiki!
+[[Local installation]]
+
+[[Flash Attention]]

@@ -1,6 +1,7 @@
 ### There is no comprehensive documentation yet, because codebase and modules structure has not been finalized. If you have questions, please feel free to open an issue or start a discussion.
 
-### Local installation (Windows 10, Python 3.10, PowerShell)
+### Local installation
+(Windows 10, Python 3.10, PowerShell)
 ```
 git clone https://github.com/seruva19/kubin
 cd kubin

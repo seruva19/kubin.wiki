@@ -1,6 +1,6 @@
 ### There is no comprehensive documentation yet, because codebase and modules structure has not been finalized. If you have questions, please feel free to open an issue or start a discussion.
 
-## Local installation (Windows 10, Python 3.10, PowerShell)
+### Local installation (Windows 10, Python 3.10, PowerShell)
 ```
 git clone https://github.com/seruva19/kubin
 cd kubin
@@ -16,7 +16,12 @@ To update to latest version, use:
 git pull
 pip install -r requirements.txt
 ```
-## FlashAttention
+After installation or update: 
+- on Windows, run `start.bat` batch file.
+- on Linux, run `start.sh` shell script.
+
+
+### FlashAttention
 
 To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference and (theoretically) lower VRAM consumption, you may try:
 ```
@@ -35,3 +40,12 @@ I made some rough measurements (768x768, 100 steps, p_sampler):
 | VRAM usage (Gb) | 8.6            |9.4              |9.5              |9.7              |11.36            |9.76             |12.48            |10.56            |
 
 I haven't tested it on a 8 Gb GPU (FlashAttention does not support Pascal, and I have GTX 1070). But [it is reported](https://github.com/seruva19/kubin/discussions/14) it makes possible to run Kandinsky for 512x512 inference with RTX 3060 Ti.
+
+
+### CLI arguments
+
+TODO
+
+### Extensions
+
+TODO

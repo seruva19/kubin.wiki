@@ -50,3 +50,10 @@ TODO
 ### Extensions
 
 TODO
+
+### Notable links
+
+* Official site of Kandinsky 2.1: https://fusionbrain.ai/
+* Small kandinsky web UI: https://github.com/adrianpuiu/kandinsky
+* Runpod endpoint: https://docs.runpod.io/reference/kandinsky-21
+* Notebook with unlimited mixing https://github.com/Blucknote/Kandinsky-advanced-notebooks

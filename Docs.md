@@ -18,7 +18,7 @@ To update to latest version, use:
 git pull
 pip install -r requirements.txt
 ```
-### Installation and usage (scripts):
+### Installation and usage (scripts)
 (With Python3.10 and Git installed)
 * clone repo with `git clone https://github.com/seruva19/kubin`
 * go to 'kubin' folder and run following scripts:

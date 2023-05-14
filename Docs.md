@@ -1,11 +1,12 @@
 ### There is no comprehensive documentation yet, because codebase and modules structure has not been finalized. If you have questions, please feel free to open an issue or start a discussion.
+<br>
 
-### Local installation
+### Installation and usage (manual)
 (Windows 10, Python 3.10, PowerShell)
 ```
 git clone https://github.com/seruva19/kubin
 cd kubin
-py -3.10 -m venv venv
+python -m venv venv
 ./venv/Scripts/Activate.ps1
 pip install -r requirements.txt
 py src/kubin.py
@@ -17,10 +18,16 @@ To update to latest version, use:
 git pull
 pip install -r requirements.txt
 ```
-After installation or update: 
-- on Windows, run `start.bat` batch file.
-- on Linux, run `start.sh` shell script.
+### Installation and usage (scripts):
+(With Python3.10 and Git installed)
+* clone repo with `git clone https://github.com/seruva19/kubin`
+* go to 'kubin' folder and run following scripts:
 
+|             |Windows       |Linux        |
+|-------------|--------------|-------------|
+| to install  | install.bat  | install.sh  | 
+| to update   | update.bat   | update.sh   |
+| to run      | start.bat    | start.sh    |
 
 ### FlashAttention
 

@@ -51,12 +51,15 @@ Some metrics (768x768, 100 steps, p_sampler):
 
 I haven't tested it on a 8 Gb GPU (FlashAttention does not support Pascal, and I have GTX 1070). But [it is reported](https://github.com/seruva19/kubin/discussions/14) it makes possible to run Kandinsky for 512x512 inference with RTX 3060 Ti.
 
-
 ### CLI arguments
 
 TODO
 
 ### Extensions
+
+TODO
+
+### Credits
 
 TODO
 

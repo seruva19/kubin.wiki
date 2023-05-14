@@ -41,11 +41,13 @@ Building flash-attn from source might take a while (20-40 mins) and requires ins
 
 In colab precompiled wheels are used.
 
-I made some rough measurements (768x768, 100 steps, p_sampler):
-|                 |T4              |T4+f/a           |A100             |A100+f/a         |RTX5000          |RTX5000+f/a      |A4000            |A4000+f/a     | 
-|:----------------|:--------------:|:---------------:|:---------------:|:---------------:|:---------------:|:---------------:|:---------------:|:---------------:|
-| it/s            | 1.71           |3.24             |12.67            |15.97            |4.41             |6.38             |4.61             |6.61             |
-| VRAM usage (Gb) | 8.6            |9.4              |9.5              |9.7              |11.36            |9.76             |12.48            |10.56            |
+Some metrics (768x768, 100 steps, p_sampler):
+|                          |T4              |A100             |RTX5000          |A4000            |
+|:-------------------------|:--------------:|:---------------:|:---------------:|:---------------:|
+| it/s                     | 1.71           | 12.67           | 4.41            | 4.61            |
+| it/s (with FA)           | 3.24           | 15.97           | 6.38            | 6.61            |
+| VRAM usage, Gb           | 8.6            | 9.5             | 11.36           | 12.48           |
+| VRAM usage, Gb (with FA) | 9.4            | 9.7             | 9.76            | 10.56           |
 
 I haven't tested it on a 8 Gb GPU (FlashAttention does not support Pascal, and I have GTX 1070). But [it is reported](https://github.com/seruva19/kubin/discussions/14) it makes possible to run Kandinsky for 512x512 inference with RTX 3060 Ti.
 

@@ -54,6 +54,7 @@ TODO
 ### Notable links
 
 * Official site of Kandinsky 2.1: https://fusionbrain.ai/
-* Small kandinsky web UI: https://github.com/adrianpuiu/kandinsky
+* Small Kandinsky web UI: https://github.com/adrianpuiu/kandinsky
 * Runpod endpoint: https://docs.runpod.io/reference/kandinsky-21
-* Notebook with unlimited mixing https://github.com/Blucknote/Kandinsky-advanced-notebooks
+* Notebook with unlimited mixing: https://github.com/Blucknote/Kandinsky-advanced-notebooks
+* Advanced Kandinsky colab: https://colab.research.google.com/drive/18QU-dzz4HzUcXVgVxFP_Ck1qDutXOPrv

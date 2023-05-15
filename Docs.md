@@ -1,5 +1,8 @@
-### There is no comprehensive documentation yet, because codebase and modules structure has not been finalized (but soon it will be). If you have questions, please feel free to open an issue or start a discussion.
-<br>
+### Disclaimer
+
+App's codebase and structure has not been finalized (but soon it will be), so there is no comprehensive documentation yet.
+If you have questions, please feel free to open an issue or start a discussion.
+
 
 ### Installation and usage (manual)
 (Windows 10, Python 3.10, PowerShell)
@@ -20,6 +23,7 @@ pip install -r requirements.txt
 ```
 To run on Metal GPUs (Apple), use command:
 `python src/kubin.py --device mps` ([source](https://github.com/seruva19/kubin/pull/62))
+
 
 ### Installation and usage (scripts)
 (With Python3.10 and Git installed)

@@ -32,6 +32,13 @@ To run on Metal GPUs (Apple), use command:
 | to update   | update.bat   | update.sh   |
 | to run      | start.bat    | start.sh    |
 
+### System requirements
+
+At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 GB. So, if you, like me, have a GPU with 8 GB (or less):
+* Generate in a lower resolution
+* Or use cloud services (notebooks)
+* Or stay tuned for upcoming optimizations
+
 ### FlashAttention
 
 To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference and (theoretically) lower VRAM consumption, you may try:

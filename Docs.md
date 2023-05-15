@@ -1,4 +1,4 @@
-### There is no comprehensive documentation yet, because codebase and modules structure has not been finalized. If you have questions, please feel free to open an issue or start a discussion.
+### There is no comprehensive documentation yet, because codebase and modules structure has not been finalized (but soon it will be). If you have questions, please feel free to open an issue or start a discussion.
 <br>
 
 ### Installation and usage (manual)
@@ -18,6 +18,9 @@ To update to latest version, use:
 git pull
 pip install -r requirements.txt
 ```
+To run on Metal GPUs (Apple), use command:
+`python src/kubin.py --device mps` ([source](https://github.com/seruva19/kubin/pull/62))
+
 ### Installation and usage (scripts)
 (With Python3.10 and Git installed)
 * clone repo with `git clone https://github.com/seruva19/kubin`

@@ -11,7 +11,7 @@ python -m venv venv
 pip install -r requirements.txt
 py src/kubin.py
 ```
-GUI then should be available at http://127.0.0.1:7860/
+GUI then should be available at `http://127.0.0.1:7860/`
 <br>
 To update to latest version, use:
 ```
@@ -39,6 +39,48 @@ At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 G
 * Or use cloud services (notebooks)
 * Or stay tuned for upcoming optimizations
 
+### Theme
+
+Gradio theme can be changed by setting 'theme' CLI argument. 
+
+<details><summary>theme "default"</summary>
+
+`python src/kubin.py --theme='default'`
+
+![default](https://github.com/seruva19/kubin/assets/26826215/706c3e55-8359-4dab-ad57-0f7b9b32aa44)
+
+</details>
+<details><summary>theme "base"</summary>
+
+`python src/kubin.py --theme='base'`
+
+![base](https://github.com/seruva19/kubin/assets/26826215/a2133b66-ba15-4003-9802-3db363ff4504)
+
+</details>
+<details><summary>theme "glass"</summary>
+
+`python src/kubin.py --theme='glass'`
+
+![glass](https://github.com/seruva19/kubin/assets/26826215/25c8d8e5-7d5e-4e74-a9c8-181dbc70af82)
+
+</details>
+<details><summary>theme "monochrome"</summary>
+
+`python src/kubin.py --theme='monochrome'`
+
+![monochrome](https://github.com/seruva19/kubin/assets/26826215/5d576534-e787-4509-8ae8-d173e737d040)
+
+</details>
+<details><summary>theme "soft"</summary>
+
+`python src/kubin.py --theme='soft'`
+
+![soft](https://github.com/seruva19/kubin/assets/26826215/e7d57e88-3b9b-428d-a050-1d512d517a4b)
+
+</details>
+
+Dark mode can be forced (as in any other gradio app) by launching URL `http://127.0.0.1:7860/?__theme=dark`
+
 ### FlashAttention
 
 To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference and (theoretically) lower VRAM consumption, you may try:
@@ -60,6 +102,10 @@ Some metrics (768x768, 100 steps, p_sampler):
 | VRAM usage, Gb (with FA) | 9.4            | 9.7             | 9.76            | 10.56           |
 
 I haven't tested it on a 8 Gb GPU (FlashAttention does not support Pascal, and I have GTX 1070). But [it is reported](https://github.com/seruva19/kubin/discussions/14) it makes possible to run Kandinsky for 512x512 inference with RTX 3060 Ti.
+
+### Docker
+
+TODO
 
 ### CLI arguments
 

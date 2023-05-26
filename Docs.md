@@ -127,4 +127,4 @@ TODO
 * Small Kandinsky web UI: https://github.com/adrianpuiu/kandinsky
 * Runpod endpoint: https://docs.runpod.io/reference/kandinsky-21
 * Notebook with unlimited mixing: https://github.com/Blucknote/Kandinsky-advanced-notebooks
-* Advanced Kandinsky colab: https://colab.research.google.com/drive/18QU-dzz4HzUcXVgVxFP_Ck1qDutXOPrv
+* Advanced Kandinsky colab: https://colab.research.google.com/drive/1e9jGVEGnvSaHqKdjzehhzSz-d4kRRYVh

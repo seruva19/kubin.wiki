@@ -3,7 +3,6 @@
 App's codebase and structure has not been finalized (but soon it will be), so there is no comprehensive documentation yet.
 If you have questions, please feel free to open an issue or start a discussion.
 
-
 ### Installation and usage (manual)
 (Windows 10, Python 3.10, PowerShell)
 ```
@@ -116,6 +115,10 @@ TODO
 ### Extensions
 
 TODO
+
+### Changelog
+
+Won't be available until release of version 1.0. Until that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.
 
 ### Credits
 

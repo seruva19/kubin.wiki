@@ -122,7 +122,7 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 
 ### Credits and links
 
-* Web interface: Gradio 
+* Web interface: https://gradio.app/
 * Kandinsky 2.1 model weights: https://huggingface.co/ai-forever 
 * Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2
 * Upscaling: https://github.com/ai-forever/Real-ESRGAN

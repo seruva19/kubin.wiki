@@ -120,14 +120,13 @@ TODO
 
 Won't be available until release of version 1.0. Before that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.
 
-### Credits
+### Credits and links
 
-TODO
-
-### Notable links
-
-* Official site of Kandinsky 2.1: https://fusionbrain.ai/
-* Small Kandinsky web UI: https://github.com/adrianpuiu/kandinsky
-* Runpod endpoint: https://docs.runpod.io/reference/kandinsky-21
-* Notebook with unlimited mixing: https://github.com/Blucknote/Kandinsky-advanced-notebooks
-* Advanced Kandinsky colab: https://colab.research.google.com/drive/1e9jGVEGnvSaHqKdjzehhzSz-d4kRRYVh
+* Web interface: Gradio 
+* Kandinsky 2.1 model weights: https://huggingface.co/ai-forever 
+* Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2
+* Upscaling: https://github.com/ai-forever/Real-ESRGAN
+* 3D model generation: https://github.com/openai/shap-e
+* Mask extraction: https://github.com/facebookresearch/segment-anything
+* Prompt interrogation: https://github.com/pharmapsychotic/clip-interrogator
+* Client libraries: https://github.com/caroso1222/notyf

@@ -118,7 +118,7 @@ TODO
 
 ### Changelog
 
-Won't be available until release of version 1.0. Until that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.
+Won't be available until release of version 1.0. Before that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.
 
 ### Credits
 

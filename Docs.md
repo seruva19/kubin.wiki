@@ -33,6 +33,10 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 | to update   | update.bat   | update.sh   |
 | to run      | start.bat    | start.sh    |
 
+### Installation and usage (desktop app)
+
+COMING SOON 
+
 ### System requirements
 
 At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 GB. So, if you, like me, have a GPU with 8 GB (or less):
@@ -103,14 +107,6 @@ Some metrics (768x768, 100 steps, p_sampler):
 | VRAM usage, Gb (with FA) | 9.4            | 9.7             | 9.76            | 10.56           |
 
 I haven't tested it on a 8 Gb GPU, but [it is reported](https://github.com/seruva19/kubin/discussions/14) it makes possible to run Kandinsky for 512x512 inference with RTX 3060 Ti.
-
-### Docker
-
-TODO
-
-### CLI arguments
-
-TODO
 
 ### Extensions
 

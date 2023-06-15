@@ -133,17 +133,94 @@ In colab precompiled wheels are used.
 
 Flash attention will only be used for 'native' pipeline, and won't be activated for diffusers.
 
-Some metrics (768x768, 100 steps, p_sampler):
-|                          |T4              |A100             |RTX5000          |A4000            |
-|:-------------------------|:--------------:|:---------------:|:---------------:|:---------------:|
-| it/s                     | 1.71           | 12.67           | 4.41            | 4.61            |
-| it/s (with FA)           | 3.24           | 15.97           | 6.38            | 6.61            |
-| VRAM usage, Gb           | 8.6            | 9.5             | 11.36           | 12.48           |
-| VRAM usage, Gb (with FA) | 9.4            | 9.7             | 9.76            | 10.56           |
-
 [It is reported](https://github.com/seruva19/kubin/discussions/14) to make possible 512x512 inference with RTX 3060 Ti.
 
 Though it's better to use diffusers pipeline (and turn on optimizations) if you want to launch Kandinsky on a 8Gb GPU, because diffusers enable 768x768 inference without switching to shared memory. 
+
+### Performance metrics (comparison)
+768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline)
+
+<table>
+<tr>
+<td></td>
+<td><b>T4</b></td>
+<td><b>A100</b></td>
+<td><b>RTX5000</b></td>
+<td><b>A4000</b></td>
+</tr><tr></tr>
+<tr>
+<td>native, it/s</td>
+<td>1.71</td>
+<td>12.67</td>
+<td>4.41</td>
+<td>4.61</td>
+</tr><tr></tr>
+<tr>
+<td>native, it/s (with FA)</td>
+<td>3.24</td>
+<td>15.97</td>
+<td>6.38</td>
+<td>6.61</td>
+</tr><tr></tr>
+<tr>
+<td>native, VRAM usage, Gb</td>
+<td>8.6</td>
+<td>9.5</td>
+<td>11.36</td>
+<td>12.48</td>
+</tr><tr></tr>
+<tr>
+<td>native, VRAM usage, Gb (with FA)</td>
+<td>9.4</td>
+<td>9.7</td>
+<td>9.76</td>
+<td>10.56</td>
+</tr><tr></tr>
+<tr>
+<td>diffusers, it/s</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+</tr><tr></tr>
+<tr>
+<td>diffusers with low VRAM optimizations, it/s</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr><tr></tr>
+<tr>
+<td>diffusers with xformers, it/s</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr><tr></tr>
+<tr>
+<td>diffusers, VRAM usage, Gb</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr><tr></tr>
+<tr>
+<td>diffusers with low VRAM optimizations, VRAM usage, Gb</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr><tr></tr>
+<tr>
+<td>diffusers with xformers, VRAM usage, Gb</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+</table>
+
 
 ### Extensions
 

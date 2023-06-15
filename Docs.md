@@ -27,22 +27,55 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 * clone repo with `git clone https://github.com/seruva19/kubin`
 * go to 'kubin' folder and run following scripts:
 
-|             |Windows       |Linux        |
-|-------------|--------------|-------------|
-| to install  | install.bat  | install.sh  | 
-| to update   | update.bat   | update.sh   |
-| to run      | start.bat    | start.sh    |
+<table>
+<tr>
+<td></td>
+<td><b>Windows</b></td>
+<td><b>Linux</b></td>
+</tr><tr></tr>
+<tr>
+<td>to install</td>
+<td>install.bat</td>
+<td>install.sh</td>
+</tr><tr></tr>
+<tr>
+<td>to update</td>
+<td>update.bat</td>
+<td>update.sh</td>
+</tr><tr></tr>
+<tr>
+<td>to launch</td>
+<td>start.bat</td>
+<td>start.sh</td>
+</tr>
+</table>
 
 ### Installation and usage (desktop app)
 
 COMING SOON 
 
+### Diffusers
+
+To add diffusers pipeline, use:
+
+```pip install -r diffusers/requirements.txt```
+
+And then either launch app with command argument --pipeline="diffusers" or enable diffusers in 'Settings'/'Options' tab.
+
 ### System requirements
 
-At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 GB. So, if you, like me, have a GPU with 8 GB (or less):
+At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 Gb. If you have a GPU with 8 GB (or less):
 * Generate in a lower resolution
-* Or use cloud services (notebooks)
-* Or stay tuned for upcoming optimizations
+* Use cloud services (notebooks)
+
+* Switch to diffusers pipeline and make sure the following optimizations (in Settings UI) are turned on:
+  * Enable half precision weights
+  * Enable sliced attention
+  * Enable sequential CPU offload
+  * Enable channels last memory format
+
+That ensures medium VRAM consumption be around 6-7 Gb.
+Enabling Xformers speeds up inference, but does not lower VRAM consumption (in my tests at least).
 
 ### Theme
 
@@ -88,15 +121,17 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### FlashAttention
 
-To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference and (theoretically) lower VRAM consumption, you may try:
+To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference, use:
 ```
 pip install flash-attn
-py src/kubin.py --use-flash-attention
+py src/kubin.py --flash-attention='use'
 ```
 
 Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools.
 
 In colab precompiled wheels are used.
+
+Flash attention will only be used for 'native' pipeline, and won't be activated for diffusers.
 
 Some metrics (768x768, 100 steps, p_sampler):
 |                          |T4              |A100             |RTX5000          |A4000            |
@@ -106,7 +141,9 @@ Some metrics (768x768, 100 steps, p_sampler):
 | VRAM usage, Gb           | 8.6            | 9.5             | 11.36           | 12.48           |
 | VRAM usage, Gb (with FA) | 9.4            | 9.7             | 9.76            | 10.56           |
 
-I haven't tested it on a 8 Gb GPU, but [it is reported](https://github.com/seruva19/kubin/discussions/14) it makes possible to run Kandinsky for 512x512 inference with RTX 3060 Ti.
+[It is reported](https://github.com/seruva19/kubin/discussions/14) to make possible 512x512 inference with RTX 3060 Ti.
+
+Though it's better to use diffusers pipeline (and turn on optimizations) if you want to launch Kandinsky on a 8Gb GPU, because diffusers enable 768x768 inference without switching to shared memory. 
 
 ### Extensions
 
@@ -120,6 +157,7 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 
 * Web interface: https://gradio.app/
 * Kandinsky 2.1 model weights: https://huggingface.co/ai-forever 
+* Diffusers Kandinsky pipeline: https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky
 * Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2
 * Upscaling: https://github.com/ai-forever/Real-ESRGAN
 * 3D model generation: https://github.com/openai/shap-e

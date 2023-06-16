@@ -11,6 +11,7 @@ cd kubin
 python -m venv venv
 ./venv/Scripts/Activate.ps1
 pip install -r requirements.txt
+pip install -r diffusers/requirements.txt
 py src/kubin.py
 ```
 GUI then should be available at `http://127.0.0.1:7860/`
@@ -19,6 +20,7 @@ To update to latest version, use:
 ```
 git pull
 pip install -r requirements.txt
+pip install -r diffusers/requirements.txt
 ```
 Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/kubin/pull/62)
 

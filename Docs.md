@@ -56,11 +56,7 @@ COMING SOON
 
 ### Diffusers
 
-To add diffusers pipeline, use:
-
-```pip install -r diffusers/requirements.txt```
-
-And then either launch app with command argument --pipeline="diffusers" or enable diffusers in 'Settings'/'Options' tab.
+To start with diffusers pipeline, launch app with command argument --pipeline="diffusers" or enable diffusers in 'Settings/Options' tab.
 
 ### System requirements
 

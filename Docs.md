@@ -19,6 +19,7 @@ GUI then should be available at `http://127.0.0.1:7860/`
 To update to latest version, use:
 ```
 git pull
+./venv/Scripts/Activate.ps1
 pip install -r requirements.txt
 pip install -r diffusers/requirements.txt
 ```

@@ -12,7 +12,7 @@ python -m venv venv
 ./venv/Scripts/Activate.ps1
 pip install -r requirements.txt
 pip install -r diffusers/requirements.txt
-py src/kubin.py
+python src/kubin.py
 ```
 GUI then should be available at `http://127.0.0.1:7860/`
 <br>

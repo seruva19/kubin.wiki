@@ -9,7 +9,8 @@ If you have questions, please feel free to open an issue or start a discussion.
 git clone https://github.com/seruva19/kubin
 cd kubin
 python -m venv venv
-./venv/Scripts/Activate.ps1
+./venv/Scripts/Activate.ps1 # for powershell
+call venv\Scripts\activate.bat # for command prompt
 pip install -r requirements.txt
 pip install -r diffusers/requirements.txt
 python src/kubin.py
@@ -19,7 +20,8 @@ GUI then should be available at `http://127.0.0.1:7860/`
 To update to latest version, use:
 ```
 git pull
-./venv/Scripts/Activate.ps1
+./venv/Scripts/Activate.ps1 # for powershell
+call venv\Scripts\activate.bat # for command prompt
 pip install -r requirements.txt
 pip install -r diffusers/requirements.txt
 ```
@@ -57,6 +59,15 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 
 COMING SOON 
 
+### Common errors
+
+If you are getting error _"RuntimeError: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU."_ on app first launch, chances are that CUDA version of PyTorch was not installed. In that case install it manually:
+
+```
+./venv/Scripts/Activate.ps1 # for powershell
+call venv\Scripts\activate.bat # for command prompt
+pip install torch==2.0.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+```
 ### Diffusers
 
 To start with diffusers pipeline, launch app with command argument --pipeline="diffusers" or enable diffusers in 'Settings/Options' tab.
@@ -90,7 +101,7 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference, use:
 ```
 pip install flash-attn
-py src/kubin.py --flash-attention='use'
+python src/kubin.py --flash-attention='use'
 ```
 
 Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools.

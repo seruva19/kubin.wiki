@@ -1,6 +1,6 @@
 ### Disclaimer
 
-App's codebase and structure has not been finalized (but soon it will be), so there is no comprehensive documentation yet.
+App's codebase and structure has not been finalized, so there is no comprehensive documentation yet.
 If you have questions, please feel free to open an issue or start a discussion.
 
 ### Alternative solutions

@@ -3,6 +3,13 @@
 App's codebase and structure has not been finalized (but soon it will be), so there is no comprehensive documentation yet.
 If you have questions, please feel free to open an issue or start a discussion.
 
+### Alternative solutions
+
+Here are other apps I am aware of that can be used to run Kandinsky locally:
+
+* aiNodes Engine https://github.com/XmYx/ainodes-engine
+* Kandinsky extension for Automatic1111 https://github.com/MMqd/kandinsky-for-automatic1111
+
 ### Installation and usage (manual)
 (Windows 10, Python 3.10, PowerShell)
 ```

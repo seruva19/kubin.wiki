@@ -75,6 +75,9 @@ If you are getting error _"RuntimeError: Attempting to deserialize object on a C
 call venv\Scripts\activate.bat # for command prompt
 pip install torch==2.0.0+cu118 --index-url https://download.pytorch.org/whl/cu118
 ```
+
+Or simply use scripts `install-torch.bat` or `install-torch.sh`.
+
 ### Diffusers
 
 To start with diffusers pipeline, launch app with command argument --pipeline="diffusers" or enable diffusers in 'Settings/Options' tab.

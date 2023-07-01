@@ -63,7 +63,7 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 </tr>
 </table>
 
-### Installation and usage (desktop app)
+### Installation and usage (user-friendly)
 
 COMING SOON 
 

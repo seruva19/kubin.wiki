@@ -143,7 +143,7 @@ That ensures medium VRAM consumption be around 6-7 Gb.
 <tr>
 <td>diffusers, it/s<sup>3</sup></td>
 <td>3.37</td>
-<td>-</td>
+<td>n/a</td>
 <td>TODO</td>
 <td>5.04</td>
 </tr>
@@ -151,35 +151,35 @@ That ensures medium VRAM consumption be around 6-7 Gb.
 <tr>
 <td>diffusers with low VRAM optimizations, it/s<sup>3</sup></td>
 <td>0.89</td>
-<td>-</td>
+<td>n/a</td>
 <td>TODO</td>
 <td>1.97</td>
 </tr><tr></tr>
 <tr>
 <td>diffusers with xFormers<sup>4</sup, it/s<sup>3</sup></td>
 <td>3.32</td>
-<td>-</td>
+<td>n/a</td>
 <td>TODO</td>
 <td>7.47</td>
 </tr><tr></tr>
 <tr>
 <td>diffusers, VRAM usage, Gb</td>
 <td>9.2</td>
-<td>-</td>
+<td>n/a</td>
 <td>TODO</td>
 <td>11.60</td>
 </tr><tr></tr>
 <tr>
 <td>diffusers with low VRAM optimizations, VRAM usage, Gb</td>
 <td>6.7</td>
-<td>-</td>
+<td>n/a</td>
 <td>TODO</td>
 <td>8.18</td>
 </tr><tr></tr>
 <tr>
 <td>diffusers with xFormers<sup>4</sup, VRAM usage, Gb</td>
 <td>9.2</td>
-<td>-</td>
+<td>n/a</td>
 <td>TODO</td>
 <td>7.87</td>
 </tr>

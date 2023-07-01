@@ -223,7 +223,7 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### Developing extensions
 
-TODO
+COMING (NOT SO) SOON 
 
 ### Changelog
 

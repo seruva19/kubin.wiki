@@ -85,45 +85,21 @@ To start with diffusers pipeline, launch app with command argument --pipeline="d
 
 ### System requirements
 
-At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 Gb. If you have a GPU with 8 GB (or less):
+At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 Gb. If you have a GPU with 8 GB (or less), this is what you can try:
 * Generate in a lower resolution
-* Use cloud services (notebooks)
+* Use cloud services (see notebooks)
 
-* Switch to diffusers pipeline and make sure the following optimizations (in Settings UI) are turned on:
+* (torch < 2.0) Switch to diffusers pipeline and enable xFormers (in Settings UI), this should speed up inference and lower VRAM consumption. Medium VRAM usage is _expected_ to be slightly below 8 Gb (depends on GPU)
+
+* (torch >= 2.0) Switch to diffusers pipeline, it will automatically apply built-in optimizations ([read here](https://huggingface.co/docs/diffusers/main/en/optimization/torch2.0)). Well, in theory.
+
+* (more aggressive optimization of VRAM consumption but at cost of inference time, 3-4 times slower) Switch to diffusers pipeline and make sure the following optimizations (in Settings UI) are turned on:
   * Enable half precision weights
   * Enable sliced attention
   * Enable sequential CPU offload
   * Enable channels last memory format
 
 That ensures medium VRAM consumption be around 6-7 Gb.
-Enabling Xformers speeds up inference, but does not lower VRAM consumption (in my tests at least).
-
-### Theme
-
-[Gradio theme](https://gradio.app/theming-guide/) can be changed by setting 'theme' CLI argument (or through GUI, in 'Settings' tab).
-
-<p>The default theme is, well, 'default'.</p>
-<p>4 other are 'base', 'glass' , 'monochrome' and 'soft'. </p>
-
-Dark mode can be forced (as in any other gradio app) by launching URL `http://127.0.0.1:7860/?__theme=dark`
-
-### FlashAttention
-
-To enable [FlashAttention](https://github.com/HazyResearch/flash-attention), which should speed up inference, use:
-```
-pip install flash-attn
-python src/kubin.py --flash-attention='use'
-```
-
-Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools.
-
-In colab precompiled wheels are used.
-
-Flash attention will only be used for 'native' pipeline, and won't be activated for diffusers.
-
-[It is reported](https://github.com/seruva19/kubin/discussions/14) to make possible 512x512 inference with RTX 3060 Ti.
-
-Though it's better to use diffusers pipeline (and turn on optimizations) if you want to launch Kandinsky on a 8Gb GPU, because diffusers enable 768x768 inference without switching to shared memory. 
 
 ### Performance metrics (comparison)
 768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline)
@@ -131,10 +107,10 @@ Though it's better to use diffusers pipeline (and turn on optimizations) if you 
 <table>
 <tr>
 <td></td>
-<td><b>T4</b></td>
-<td><b>A100</b></td>
-<td><b>RTX5000</b></td>
-<td><b>A4000</b></td>
+<td><b>T4<sup>1</sup></b></td>
+<td><b>A100<sup>1</sup></b></td>
+<td><b>RTX5000<sup>2</sup></b></td>
+<td><b>A4000<sup>2</sup></b></td>
 </tr><tr></tr>
 <tr>
 <td>native, it/s</td>
@@ -165,52 +141,87 @@ Though it's better to use diffusers pipeline (and turn on optimizations) if you 
 <td>10.56</td>
 </tr><tr></tr>
 <tr>
-<td>diffusers, it/s</td>
+<td>diffusers, it/s<sup>3</sup></td>
+<td>3.37</td>
+<td>-</td>
 <td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>5.04</td>
 </tr>
 </tr><tr></tr>
 <tr>
-<td>diffusers with low VRAM optimizations, it/s</td>
+<td>diffusers with low VRAM optimizations, it/s<sup>3</sup></td>
+<td>0.89</td>
+<td>-</td>
 <td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>1.97</td>
 </tr><tr></tr>
 <tr>
-<td>diffusers with xformers, it/s</td>
+<td>diffusers with xFormers<sup>4</sup, it/s<sup>3</sup></td>
+<td>3.32</td>
+<td>-</td>
 <td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>7.47</td>
 </tr><tr></tr>
 <tr>
 <td>diffusers, VRAM usage, Gb</td>
+<td>9.2</td>
+<td>-</td>
 <td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>11.60</td>
 </tr><tr></tr>
 <tr>
 <td>diffusers with low VRAM optimizations, VRAM usage, Gb</td>
+<td>6.7</td>
+<td>-</td>
 <td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>8.18</td>
 </tr><tr></tr>
 <tr>
-<td>diffusers with xformers, VRAM usage, Gb</td>
+<td>diffusers with xFormers<sup>4</sup, VRAM usage, Gb</td>
+<td>9.2</td>
+<td>-</td>
 <td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>7.87</td>
 </tr>
 </table>
 
+<sup>1</sup> tested with PyTorch 2.0
 
-### Extensions
+<sup>2</sup> tested with PyTorch 1.13.1
+
+<sup>3</sup> for UNet model
+
+<sup>4</sup> xFormers 0.0.20 for T4,  xFormers 0.0.16 for A4000/RTX5000
+
+### FlashAttention
+
+[FlashAttention](https://github.com/HazyResearch/flash-attention) will only be used for 'native' pipeline, and won't be activated for diffusers. 
+Enabling it should speed up inference. Use:
+```
+./venv/Scripts/Activate.ps1 # for powershell
+call venv\Scripts\activate.bat # for command prompt
+pip install flash-attn
+python src/kubin.py --flash-attention='use'
+```
+
+Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools.
+
+In colab precompiled wheels are used.
+
+[It is reported](https://github.com/seruva19/kubin/discussions/14) to make possible 512x512 inference with RTX 3060 Ti.
+
+Though it's better to use diffusers pipeline (and turn on optimizations) if you want to launch Kandinsky on a 8Gb GPU, because diffusers enable 768x768 inference without switching to shared memory. 
+
+### Theme
+
+[Gradio theme](https://gradio.app/theming-guide/) can be changed by setting 'theme' CLI argument (or through GUI, in 'Settings' tab).
+
+<p>The default theme is, well, 'default'.</p>
+<p>4 other are 'base', 'glass' , 'monochrome' and 'soft'. </p>
+
+Dark mode can be forced (as in any other gradio app) by launching URL `http://127.0.0.1:7860/?__theme=dark`
+
+### Developing extensions
 
 TODO
 

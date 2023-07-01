@@ -102,9 +102,10 @@ At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 G
 That ensures medium VRAM consumption be around 6-7 Gb.
 
 ### Performance metrics (comparison)
-768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline)
+768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline), peak values given
 
 <table>
+
 <tr>
 <td></td>
 <td><b>T4<sup>1</sup></b></td>
@@ -112,6 +113,7 @@ That ensures medium VRAM consumption be around 6-7 Gb.
 <td><b>RTX5000<sup>2</sup></b></td>
 <td><b>A4000<sup>2</sup></b></td>
 </tr><tr></tr>
+
 <tr>
 <td>native, it/s</td>
 <td>1.71</td>
@@ -119,6 +121,15 @@ That ensures medium VRAM consumption be around 6-7 Gb.
 <td>4.41</td>
 <td>4.61</td>
 </tr><tr></tr>
+
+<tr>
+<td>native, VRAM usage, Gb</td>
+<td>8.6</td>
+<td>9.5</td>
+<td>11.4</td>
+<td>12.5</td>
+</tr><tr></tr>
+
 <tr>
 <td>native, it/s (with FA)</td>
 <td>3.24</td>
@@ -126,63 +137,63 @@ That ensures medium VRAM consumption be around 6-7 Gb.
 <td>6.38</td>
 <td>6.61</td>
 </tr><tr></tr>
-<tr>
-<td>native, VRAM usage, Gb</td>
-<td>8.6</td>
-<td>9.5</td>
-<td>11.36</td>
-<td>12.48</td>
-</tr><tr></tr>
+
 <tr>
 <td>native, VRAM usage, Gb (with FA)</td>
 <td>9.4</td>
 <td>9.7</td>
-<td>9.76</td>
-<td>10.56</td>
+<td>9.8</td>
+<td>10.6</td>
 </tr><tr></tr>
+
 <tr>
 <td>diffusers, it/s<sup>3</sup></td>
 <td>3.37</td>
 <td>n/a</td>
-<td>TODO</td>
+<td>4.57</td>
 <td>5.04</td>
-</tr>
 </tr><tr></tr>
-<tr>
-<td>diffusers with low VRAM optimizations, it/s<sup>3</sup></td>
-<td>0.89</td>
-<td>n/a</td>
-<td>TODO</td>
-<td>1.97</td>
-</tr><tr></tr>
-<tr>
-<td>diffusers with xFormers<sup>4</sup, it/s<sup>3</sup></td>
-<td>3.32</td>
-<td>n/a</td>
-<td>TODO</td>
-<td>7.47</td>
-</tr><tr></tr>
+
 <tr>
 <td>diffusers, VRAM usage, Gb</td>
 <td>9.2</td>
 <td>n/a</td>
-<td>TODO</td>
-<td>11.60</td>
+<td>10.6</td>
+<td>11.6</td>
 </tr><tr></tr>
+
+<tr>
+<td>diffusers with xFormers<sup>4</sup>, it/s<sup>3</sup></td>
+<td>3.32</td>
+<td>n/a</td>
+<td>7.04</td>
+<td>7.47</td>
+</tr><tr></tr>
+
+<tr>
+<td>diffusers with xFormers<sup>4</sup>, VRAM usage, Gb</td>
+<td>9.2</td>
+<td>n/a</td>
+<td>7.87</td>
+<td>7.9</td>
+</tr><tr></tr>
+
+<tr>
+<td>diffusers with low VRAM optimizations, it/s<sup>3</sup></td>
+<td>0.89</td>
+<td>n/a</td>
+<td>1.48</td>
+<td>1.97</td>
+</tr><tr></tr>
+
 <tr>
 <td>diffusers with low VRAM optimizations, VRAM usage, Gb</td>
 <td>6.7</td>
 <td>n/a</td>
-<td>TODO</td>
-<td>8.18</td>
-</tr><tr></tr>
-<tr>
-<td>diffusers with xFormers<sup>4</sup, VRAM usage, Gb</td>
-<td>9.2</td>
-<td>n/a</td>
-<td>TODO</td>
-<td>7.87</td>
+<td>6.9</td>
+<td>8.2</td>
 </tr>
+
 </table>
 
 <sup>1</sup> tested with PyTorch 2.0

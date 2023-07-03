@@ -244,10 +244,11 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 
 * Web interface: https://gradio.app/
 * Kandinsky 2.1 model weights: https://huggingface.co/ai-forever 
+* Default styles list from: https://fusionbrain.ai/ 
 * Diffusers Kandinsky pipeline: https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky
 * Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2
 * Upscaling: https://github.com/ai-forever/Real-ESRGAN
 * 3D model generation: https://github.com/openai/shap-e
 * Mask extraction: https://github.com/facebookresearch/segment-anything
 * Prompt interrogation: https://github.com/pharmapsychotic/clip-interrogator
-* Client libraries: https://github.com/caroso1222/notyf
+* JS libraries: https://github.com/caroso1222/notyf, https://github.com/andreknieriem/simplelightbox

@@ -227,8 +227,7 @@ Though it's better to use diffusers pipeline (and turn on optimizations) if you 
 
 [Gradio theme](https://gradio.app/theming-guide/) can be changed by setting 'theme' CLI argument (or through GUI, in 'Settings' tab).
 
-<p>The default theme is, well, 'default'.</p>
-<p>4 other are 'base', 'glass' , 'monochrome' and 'soft'. </p>
+<p>The default theme is 'default' (yep). 4 other are 'base', 'glass' , 'monochrome' and 'soft'. </p>
 
 Dark mode can be forced (as in any other gradio app) by launching URL `http://127.0.0.1:7860/?__theme=dark`
 

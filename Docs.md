@@ -8,7 +8,7 @@ If you have questions, please feel free to open an issue or start a discussion.
 Here are other apps I am aware of that can be used to run Kandinsky locally:
 
 * aiNodes Engine https://github.com/XmYx/ainodes-engine
-* AI Runner https://capsizegames.itch.io/ai-runner
+* AI Runner https://github.com/Capsize-Games/airunner
 * Kandinsky extension for Automatic1111 https://github.com/MMqd/kandinsky-for-automatic1111
 
 ### Installation and usage (manual)
@@ -102,7 +102,7 @@ At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 G
 That ensures medium VRAM consumption be around 6-7 Gb.
 
 ### Performance metrics (comparison)
-768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline), peak values given
+Kandinsky 2.1, 768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline), peak values given
 
 <table>
 

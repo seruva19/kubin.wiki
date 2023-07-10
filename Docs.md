@@ -7,9 +7,9 @@ If you have questions, please feel free to open an issue or start a discussion.
 
 Here are other apps I am aware of that can be used to run Kandinsky locally:
 
-* aiNodes Engine https://github.com/XmYx/ainodes-engine
-* AI Runner https://github.com/Capsize-Games/airunner
-* Kandinsky extension for Automatic1111 https://github.com/MMqd/kandinsky-for-automatic1111
+* aiNodes Engine https://github.com/XmYx/ainodes-engine (desktop app)
+* AI Runner https://github.com/Capsize-Games/airunner (desktop app)
+* Kandinsky extension for Automatic1111 https://github.com/MMqd/kandinsky-for-automatic1111 (web app)
 
 ### Installation and usage (manual)
 (Windows 10, Python 3.10, PowerShell)

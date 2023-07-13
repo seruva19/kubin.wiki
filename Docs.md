@@ -5,7 +5,7 @@ If you have questions, please feel free to open an issue or start a discussion.
 
 ### Alternative solutions
 
-Here are other apps I am aware of that can be used to run Kandinsky locally:
+Here are some other apps I am aware of that can be used to run Kandinsky locally:
 
 * aiNodes Engine https://github.com/XmYx/ainodes-engine
 * AI Runner https://github.com/Capsize-Games/airunner

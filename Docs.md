@@ -82,7 +82,8 @@ Or simply use scripts `install-torch.bat` or `install-torch.sh`.
 
 ### Diffusers
 
-To start with diffusers pipeline, launch app with command argument --pipeline="diffusers" or enable diffusers in 'Settings/Options' tab.
+In latest version of the app diffusers pipeline is activated by default.
+To change it, launch app with command argument --pipeline="native" or change pipeline in 'Settings/Options' tab.
 
 ### System requirements
 
@@ -90,11 +91,11 @@ At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 G
 * Generate in a lower resolution
 * Use cloud services (see notebooks)
 
-* (torch < 2.0) Switch to diffusers pipeline and enable xFormers (in Settings UI), this should speed up inference and lower VRAM consumption. Medium VRAM usage is _expected_ to be slightly below 8 Gb (depends on GPU)
+* (kandinsky 2.1, torch < 2.0) Switch to diffusers pipeline and enable xFormers (in Settings UI), this should speed up inference and lower VRAM consumption. Medium VRAM usage is _expected_ to be slightly below 8 Gb (depends on GPU)
 
-* (torch >= 2.0) Switch to diffusers pipeline, it will automatically apply built-in optimizations ([read here](https://huggingface.co/docs/diffusers/main/en/optimization/torch2.0)). Well, in theory.
+* (kandinsky 2.1, torch >= 2.0) Switch to diffusers pipeline, it will automatically apply built-in optimizations ([read here](https://huggingface.co/docs/diffusers/main/en/optimization/torch2.0)). Well, in theory.
 
-* (more aggressive optimization of VRAM consumption but at cost of inference time, 3-4 times slower) Switch to diffusers pipeline and make sure the following optimizations (in Settings UI) are turned on:
+* (kandinsky 2.1, more aggressive optimization of VRAM consumption but at cost of inference time, 3-4 times slower) Switch to diffusers pipeline and make sure the following optimizations (in Settings UI) are turned on:
   * Enable half precision weights
   * Enable sliced attention
   * Enable sequential CPU offload

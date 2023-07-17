@@ -12,30 +12,6 @@ Other apps I am aware of that can be used to run Kandinsky locally:
 * Kandinsky extension for Automatic1111 https://github.com/MMqd/kandinsky-for-automatic1111
 * SD.Next https://github.com/vladmandic/automatic
 
-### Installation and usage (manual)
-(Windows 10, Python 3.10, PowerShell)
-```
-git clone https://github.com/seruva19/kubin
-cd kubin
-python -m venv venv
-./venv/Scripts/Activate.ps1 # for powershell
-call venv\Scripts\activate.bat # for command prompt
-pip install -r requirements.txt
-pip install -r diffusers/requirements.txt
-python src/kubin.py
-```
-GUI then should be available at `http://127.0.0.1:7860/`
-<br>
-To update to latest version, use:
-```
-git pull
-./venv/Scripts/Activate.ps1 # for powershell
-call venv\Scripts\activate.bat # for command prompt
-pip install -r requirements.txt
-pip install -r diffusers/requirements.txt
-```
-Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/kubin/pull/62)
-
 ### Installation and usage (scripts)
 (With Python3.10 and Git installed)
 * clone repo with `git clone https://github.com/seruva19/kubin`
@@ -61,24 +37,39 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 <td>to launch</td>
 <td>start.bat</td>
 <td>start.sh</td>
+</tr><tr></tr>
+<tr>
+<td>to install pytorch (optional)</td>
+<td>install-torch.bat</td>
+<td>install-torch.sh</td>
 </tr>
 </table>
+
+### Installation and usage (manual)
+(Windows 10, Python 3.10, PowerShell)
+```
+git clone https://github.com/seruva19/kubin
+cd kubin
+python -m venv venv
+./venv/Scripts/Activate.ps1 # for powershell
+call venv\Scripts\activate.bat # for command prompt
+pip install -r requirements.txt
+python src/kubin.py
+```
+GUI then should be available at `http://127.0.0.1:7860/`
+<br>
+To update to latest version, use:
+```
+git pull
+./venv/Scripts/Activate.ps1 # for powershell
+call venv\Scripts\activate.bat # for command prompt
+pip install -r requirements.txt
+```
+Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/kubin/pull/62)
 
 ### Installation and usage (user-friendly)
 
 COMING SOON 
-
-### Common errors
-
-If you are getting error _"RuntimeError: Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False. If you are running on a CPU-only machine, please use torch.load with map_location=torch.device('cpu') to map your storages to the CPU."_ on app first launch, chances are that CUDA version of PyTorch was not installed. In that case install it manually:
-
-```
-./venv/Scripts/Activate.ps1 # for powershell
-call venv\Scripts\activate.bat # for command prompt
-pip install torch==2.0.0+cu118 --index-url https://download.pytorch.org/whl/cu118
-```
-
-Or simply use scripts `install-torch.bat` or `install-torch.sh`.
 
 ### Diffusers
 
@@ -87,23 +78,23 @@ To change it, launch app with command argument --pipeline="native" or change pip
 
 ### System requirements
 
-At present, txt2img in 768x768 (the model's "native" resolution) consumes 9-10 Gb. If you have a GPU with 8 GB (or less), this is what you can try:
+Full model does not fit into 8 Gb. If you have a GPU with 8 GB (or less), this is what you can try:
 * Generate in a lower resolution
 * Use cloud services (see notebooks)
 
-* (kandinsky 2.1, torch < 2.0) Switch to diffusers pipeline and enable xFormers (in Settings UI), this should speed up inference and lower VRAM consumption. Medium VRAM usage is _expected_ to be slightly below 8 Gb (depends on GPU)
+* (only with kandinsky 2.2) Enable 'Enable prior generation on CPU' in Settings|Diffusers tab, this will allow generation of 768x768 images with medium consumption of VRAM around 6 Gb (GTX 1070), but will increase prior phase of inference   
 
-* (kandinsky 2.1, torch >= 2.0) Switch to diffusers pipeline, it will automatically apply built-in optimizations ([read here](https://huggingface.co/docs/diffusers/main/en/optimization/torch2.0)). Well, in theory.
-
-* (kandinsky 2.1, more aggressive optimization of VRAM consumption but at cost of inference time, 3-4 times slower) Switch to diffusers pipeline and make sure the following optimizations (in Settings UI) are turned on:
+* (diffusers, 2.1) Make sure the following optimizations are turned on:
   * Enable half precision weights
   * Enable sliced attention
   * Enable sequential CPU offload
   * Enable channels last memory format
 
-That ensures medium VRAM consumption be around 6-7 Gb.
+That ensures medium VRAM consumption be around 6-7 Gb, but at cost of inference time (3-4 times slower).
 
 ### Performance metrics (comparison)
+
+_edit: most likely this section will be removed later because such data is actually useless for end user_  
 Kandinsky 2.1, 768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampler (for 'diffusers' pipeline), peak values given
 
 <table>
@@ -208,7 +199,7 @@ Kandinsky 2.1, 768x768, 100 steps, p_sampler (for 'native' pipeline), ddim_sampl
 
 ### FlashAttention
 
-[FlashAttention](https://github.com/HazyResearch/flash-attention) will only be used for 'native' pipeline, and won't be activated for diffusers. 
+[FlashAttention](https://github.com/HazyResearch/flash-attention) may only be used for 2.1 'native' pipeline, and won't be used with diffusers. 
 Enabling it should speed up inference. Use:
 ```
 ./venv/Scripts/Activate.ps1 # for powershell
@@ -220,10 +211,6 @@ python src/kubin.py --flash-attention='use'
 Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools.
 
 In colab precompiled wheels are used.
-
-[It is reported](https://github.com/seruva19/kubin/discussions/14) to make possible 512x512 inference with RTX 3060 Ti.
-
-Though it's better to use diffusers pipeline (and turn on optimizations) if you want to launch Kandinsky on a 8Gb GPU, because diffusers enable 768x768 inference without switching to shared memory. 
 
 ### Theme
 

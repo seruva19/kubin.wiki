@@ -106,6 +106,10 @@ Building flash-attn from source might take a while (20-40 mins) and requires ins
 
 In colab precompiled wheels are used.
 
+### xFormers
+
+TODO
+
 ### Theme
 
 [Gradio theme](https://gradio.app/theming-guide/) can be changed by setting 'theme' CLI argument (or through GUI, in 'Settings' tab).

@@ -120,7 +120,7 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### Developing extensions
 
-COMING (NOT SO) SOON 
+COMING SOON 
 
 ### Changelog
 

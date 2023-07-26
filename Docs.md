@@ -67,10 +67,6 @@ pip install -r requirements.txt
 ```
 Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/kubin/pull/62)
 
-### Installation and usage (user-friendly)
-
-COMING SOON 
-
 ### Diffusers
 
 In latest version of the app diffusers pipeline is activated by default.

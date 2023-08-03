@@ -80,7 +80,7 @@ Full model does not fit into 8 Gb. If you have a GPU with 8 GB (or less), this i
 
 * (only with kandinsky 2.2) Turn on 'Enable prior generation on CPU' in Settings|Diffusers tab, this will allow generation of 768x768 images with medium consumption of VRAM around 6 Gb (GTX 1070), but will increase prior phase of inference   
 
-* (diffusers, 2.1) Make sure the following checkboxes are turned on:
+* (diffusers) Make sure the following checkboxes are turned on:
   * Enable half precision weights
   * Enable sliced attention
   * Enable sequential CPU offload

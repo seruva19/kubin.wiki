@@ -1,6 +1,6 @@
 ### Disclaimer
 
-There is no comprehensive documentation yet.
+There is no comprehensive documentation (yet).
 If you have questions, please feel free to open an issue or start a discussion.
 
 ### Alternative solutions
@@ -74,18 +74,23 @@ To change it, launch app with command argument --pipeline="native" or change pip
 
 ### System requirements
 
-Full model does not fit into 8 Gb. If you have a GPU with 8 GB (or less), this is what you can try:
-* Generate in a lower resolution
-* Use cloud services (see notebooks)
+At default settings, full model does not fit into 8 Gb. If you have a low-end GPU, this is what you can try:
 
-* (only with kandinsky 2.2) Turn on 'Enable prior generation on CPU' in Settings|Diffusers tab, this will allow generation of 768x768 images with medium consumption of VRAM around 6 Gb (GTX 1070), but will increase prior phase of inference   
+* Go to "Settings" - "Diffusers" tab
 
-* (diffusers) Make sure the following checkboxes are turned on:
+* Make sure the following checkboxes are turned on:
   * Enable half precision weights
   * Enable sliced attention
   * Enable sequential CPU offload
 
-That ensures medium VRAM consumption be around 6-7 Gb, but at cost of inference time (3-4 times slower).
+* Also turn on 'Enable prior generation on CPU' 
+* Save settings and restart the app
+
+That should decrease VRAM consumption to somewhere around 2 Gb for 512x512 image (3 Gb for 1024x1024).
+
+Depending of your computing power, you may try turn on/off specific flags until optimal VRAM/speed ratio will be met.
+
+Note that these settings are covering 2.2 model, some of them may be not applicable to earlier models (2.0 and 2.1).
 
 ### FlashAttention
 
@@ -98,7 +103,7 @@ pip install flash-attn
 python src/kubin.py --flash-attention='use'
 ```
 
-Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools.
+Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools. Besides that, it should be as simple as typing `pip wheel flash-attn -w /target_folder` command.
 
 In colab precompiled wheels are used.
 

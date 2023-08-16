@@ -83,7 +83,7 @@ At default settings, full model does not fit into 8 Gb. If you have a low-end GP
   * Enable sliced attention
   * Enable sequential CPU offload
 
-* Also turn on 'Enable prior generation on CPU' 
+* Another option is to turn on 'Enable prior generation on CPU' 
 * Save settings and restart the app
 
 That should decrease VRAM consumption to somewhere around 2 Gb for 512x512 image (3 Gb for 1024x1024).

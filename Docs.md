@@ -131,7 +131,7 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 
 * Web interface: https://gradio.app/
 * Kandinsky 2.x model weights: https://huggingface.co/ai-forever 
-* Default styles list from: https://fusionbrain.ai/ 
+* Default styles list from: https://fusionbrain.ai/, https://github.com/Douleb/SDXL-A1111-Styles
 * Diffusers Kandinsky pipeline: https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky
 * Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2
 * Upscaling: https://github.com/ai-forever/Real-ESRGAN

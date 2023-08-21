@@ -134,7 +134,7 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 * Default styles list from: https://fusionbrain.ai/, https://github.com/Douleb/SDXL-A1111-Styles
 * Diffusers Kandinsky pipeline: https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky
 * Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2
-* Upscaling: https://github.com/ai-forever/Real-ESRGAN
+* Upscaling: https://github.com/xinntao/Real-ESRGAN, https://github.com/ai-forever/Real-ESRGAN
 * 3D model generation: https://github.com/openai/shap-e
 * Mask extraction: https://github.com/facebookresearch/segment-anything
 * Prompt interrogation: https://github.com/pharmapsychotic/clip-interrogator

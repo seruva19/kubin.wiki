@@ -7,8 +7,9 @@ If you have questions, please feel free to open an issue or start a discussion.
 
 Other apps I am aware of that can be used to run Kandinsky locally:
 
-* aiNodes Engine https://github.com/XmYx/ainodes-engine
 * AI Runner https://github.com/Capsize-Games/airunner
+* aiNodes Engine https://github.com/XmYx/ainodes-engine
+* biniou https://github.com/Woolverine94/biniou
 * Kandinsky extension for Automatic1111 https://github.com/MMqd/kandinsky-for-automatic1111
 * SD.Next https://github.com/vladmandic/automatic
 

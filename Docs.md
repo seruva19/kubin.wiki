@@ -106,7 +106,7 @@ python src/kubin.py --flash-attention='use'
 
 Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools. Besides that, it should be as simple as typing `pip wheel flash-attn -w /target_folder` command.
 
-In colab precompiled wheels are used.
+In colab precompiled wheel is used.
 
 ### xFormers
 

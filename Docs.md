@@ -133,7 +133,7 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### Developing extensions
 
-COMING SOON (https://github.com/seruva19/kubin-extensions)
+Appropriate docs will be published after 1.0 release at https://github.com/seruva19/kubin-extensions 
 
 ### Changelog
 

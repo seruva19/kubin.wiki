@@ -151,3 +151,4 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 * Mask extraction: https://github.com/facebookresearch/segment-anything
 * Prompt interrogation: https://github.com/pharmapsychotic/clip-interrogator
 * JS libraries: https://github.com/caroso1222/notyf, https://github.com/andreknieriem/simplelightbox
+* TODO

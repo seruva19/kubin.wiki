@@ -121,7 +121,7 @@ In colab precompiled wheel is used.
 
 ### xFormers
 
-I haven't tested it extensively. In theory, `pip install xformers` and turning on 'Enable xformers memory efficient attention' flag in Settings should turn it on.
+I haven't tested it extensively. In theory, `pip install xformers` and turning on 'Enable xformers memory efficient attention' flag in Settings should enable it.
 
 ### Theme
 

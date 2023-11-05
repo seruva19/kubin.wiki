@@ -15,7 +15,14 @@ Other apps I am aware of that can be used to run Kandinsky locally:
 
 ### Installation and usage (scripts)
 (With Python3.10 and Git installed)
-* clone repo with `git clone https://github.com/seruva19/kubin`
+* clone core repository:
+
+```git clone https://github.com/seruva19/kubin```
+* (optional) clone repository with extensions:
+```
+mkdir extensions
+git clone https://github.com/seruva19/kubin-extensions.git extensions
+```
 * go to 'kubin' folder and run following scripts:
 
 <table>
@@ -46,11 +53,15 @@ Other apps I am aware of that can be used to run Kandinsky locally:
 </tr>
 </table>
 
+* to force extensions update on application run, go to 'kubin/extensions' folder and run `update.bat` (or `update.sh` on Linux):
+
 ### Installation and usage (manual)
 (Windows 10, Python 3.10, PowerShell)
 ```
 git clone https://github.com/seruva19/kubin
 cd kubin
+mkdir extensions
+git clone https://github.com/seruva19/kubin-extensions.git extensions
 python -m venv venv
 ./venv/Scripts/Activate.ps1 # for powershell
 call venv\Scripts\activate.bat # for command prompt
@@ -110,7 +121,7 @@ In colab precompiled wheel is used.
 
 ### xFormers
 
-TODO
+I haven't tested it extensively. In theory, `pip install xformers` and turning on 'Enable xformers memory efficient attention' flag in Settings should turn it on.
 
 ### Theme
 
@@ -122,7 +133,7 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### Developing extensions
 
-COMING SOON 
+COMING SOON (https://github.com/seruva19/kubin-extensions)
 
 ### Changelog
 

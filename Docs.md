@@ -81,7 +81,7 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 
 ### Kandinsky 3
 
-There is an option to run Kandinsky3 ('Settings', 'General', select 'kd30'), however, it cannot be used on consumer GPUs anyway as the [text encoder](https://huggingface.co/google/flan-ul2) is massive.
+There is an option to run Kandinsky3 ('Settings', 'General', select 'kd30') - **only dev branch** , however, it cannot be used on consumer GPUs anyway as the [text encoder](https://huggingface.co/google/flan-ul2) is massive.
  
 MPS users though might be able to run Kandinsky 3 thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
 

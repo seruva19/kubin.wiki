@@ -79,6 +79,15 @@ pip install -r requirements.txt
 ```
 Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/kubin/pull/62)
 
+### Kandinsky 3
+
+There is an option to run Kandinsky3 ('Settings', 'General', select 'kd30'), however, it cannot be used on consumer GPUs anyway as the [text encoder](https://huggingface.co/google/flan-ul2) is massive.
+ 
+MPS users though might be able to run Kandinsky 3 thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
+
+Therefore, I'm uncertain whether Kandinsky 3 is implemented properly in this app at all, since I always encounter a CUDA OOM error (with 16 GB VRAM). 
+If there would be found a way to optimize it, I'll apply it.
+
 ### Diffusers
 
 In latest version of the app diffusers pipeline is activated by default.

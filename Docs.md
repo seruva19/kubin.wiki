@@ -81,12 +81,15 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 
 ### Kandinsky 3
 
-There is an option to run Kandinsky3 ('Settings', 'General', select 'kd30') - **only dev branch** , however, it cannot be used on consumer GPUs anyway as the [text encoder](https://huggingface.co/google/flan-ul2) is massive.
+There is an option to run Kandinsky 3 ('Settings', 'General', select 'kd30'). The problem is that the [text encoder](https://huggingface.co/google/flan-ul2) is massive, so it most likely won't run out-of-the-box on a common consumer GPU.
  
-MPS users though might be able to run Kandinsky 3 thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
+However, 🤗 diffusers offer a [sequential model offloading option](https://huggingface.co/docs/diffusers/optimization/memory#cpu-offloading) that makes it possible to run Kandinsky 3 with 16 Gb VRAM. Go to "Settings" - "Diffusers" tab and turn on checkbox "Enable sequential CPU offload". After enabling this, it might work, although I cannot guarantee it as I have only tested it on Paperspace's RTX 5000 cloud machines with 30 Gb RAM.
 
-Therefore, I'm uncertain whether Kandinsky 3 is implemented properly in this app at all, since I always encounter a CUDA OOM error (with 16 GB VRAM). 
-If there would be found a way to optimize it, I'll apply it.
+Needless to say, it still won't run in Google Colab, because there is not enough RAM for offloading.
+
+Perhaps MPS users might be able to run Kandinsky 3 directly thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
+
+If any ways are found to further optimize Kandinsky 3 inference, I'll apply them. I tried experimenting with 4-bit quantization of the encoder, but did not succeed.
 
 ### Diffusers
 
@@ -151,7 +154,7 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 ### Credits and links
 
 * Web interface: https://gradio.app/
-* Kandinsky 2.x model weights: https://huggingface.co/ai-forever 
+* Kandinsky model weights: https://huggingface.co/ai-forever, https://huggingface.co/kandinsky-community
 * Default styles list from: https://fusionbrain.ai/, https://github.com/Douleb/SDXL-A1111-Styles
 * Diffusers Kandinsky pipeline: https://huggingface.co/docs/diffusers/main/en/api/pipelines/kandinsky
 * Scripts for t2i, i2i, mix, inpaint, fine-tuning: https://github.com/ai-forever/Kandinsky-2

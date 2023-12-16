@@ -85,11 +85,9 @@ There is an option to run Kandinsky 3 ('Settings', 'General', select 'kd30'). Th
  
 However, 🤗 diffusers offer a [sequential model offloading option](https://huggingface.co/docs/diffusers/optimization/memory#cpu-offloading) that makes it possible to run Kandinsky 3 with 16 Gb VRAM. Go to "Settings" - "Diffusers" tab and turn on checkbox "Enable sequential CPU offload". After enabling this, it might work, although I cannot guarantee it as I have only tested it on Paperspace's RTX 5000 cloud machines with 30 Gb RAM.
 
-Needless to say, it still won't run in Google Colab, because there is not enough RAM for offloading.
+Perhaps MPS users also might be able to run Kandinsky 3 thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
 
-Perhaps MPS users might be able to run Kandinsky 3 directly thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
-
-If any ways are found to further optimize Kandinsky 3 inference, I'll apply them. I tried experimenting with 4-bit quantization of the encoder, but did not succeed.
+If any ways are found to further optimize Kandinsky 3 inference, I'll apply them.
 
 ### Diffusers
 

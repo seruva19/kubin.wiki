@@ -160,5 +160,5 @@ Won't be available until release of version 1.0. Before that, you may want to ch
 * 3D model generation: https://github.com/openai/shap-e
 * Mask extraction: https://github.com/facebookresearch/segment-anything
 * Prompt interrogation: https://github.com/pharmapsychotic/clip-interrogator
-* JS libraries: https://github.com/caroso1222/notyf, https://github.com/andreknieriem/simplelightbox
+* JS libraries: https://github.com/caroso1222/notyf, https://github.com/andreknieriem/simplelightbox, https://github.com/scaleflex/filerobot-image-editor
 * TODO

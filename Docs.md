@@ -83,7 +83,7 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 
 There is an option to run Kandinsky 3 ('Settings', 'General', select 'kd30'). The problem is that the [text encoder](https://huggingface.co/google/flan-ul2) is massive, so it most likely won't run out-of-the-box on a common consumer GPU.
  
-However, 🤗 diffusers offer a [sequential model offloading option](https://huggingface.co/docs/diffusers/optimization/memory#cpu-offloading) that makes it possible to run Kandinsky 3 with 16 Gb VRAM. Go to "Settings" - "Diffusers" tab and turn on checkbox "Enable sequential CPU offload". After enabling this, it might work, although I cannot guarantee it as I have only tested it on Paperspace's RTX 5000 cloud machines with 30 Gb RAM.
+However, 🤗 diffusers offer a [sequential model offloading option](https://huggingface.co/docs/diffusers/optimization/memory#cpu-offloading) that makes it possible to run Kandinsky 3 with <24 Gb VRAM. Go to "Settings" - "Diffusers" tab and turn on checkbox "Enable sequential CPU offload". 
 
 Perhaps MPS users also might be able to run Kandinsky 3 thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
 

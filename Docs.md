@@ -81,13 +81,14 @@ Running on Metal GPUs (Apple) [instructions here](https://github.com/seruva19/ku
 
 ### Kandinsky 3
 
-There is an option to run Kandinsky 3 ('Settings', 'General', select 'kd30'). The problem is that the [text encoder](https://huggingface.co/google/flan-ul2) is massive, so it most likely won't run out-of-the-box on a common consumer GPU.
- 
-However, 🤗 diffusers offer a [sequential model offloading option](https://huggingface.co/docs/diffusers/optimization/memory#cpu-offloading) that makes it possible to run Kandinsky 3 with <24 Gb VRAM. Go to "Settings" - "Diffusers" tab and turn on checkbox "Enable sequential CPU offload". 
+Kandinsky 3.0's [text encoder](https://huggingface.co/google/flan-ul2) is large, so inference without CUDA OOM error is not possible even with GPUs with 24 Gb of VRAM.
+
+There are two options:
+1) Run original ('native') pipeline with some optimizations that were borrowed from @SLAPaper's [work](https://github.com/seruva19/kubin/discussions/166). This pipeline is enabled by adding `kd30_low_vram` string into 'Optimization flags' field ('Options' -> 'Native'). This flag has been included by default since [c2e2a8a](https://github.com/seruva19/kubin/commit/c2e2a8a1c00b30e418d79708ebd3732c53e4de4c), so choosing the 'kd30+native' pipeline will automatically enable optimizations and reduce VRAM usage to about 11 Gb. 
+
+2) Run 🤗 diffusers-based pipeline, which offer a [sequential model offloading option](https://huggingface.co/docs/diffusers/optimization/memory#cpu-offloading). It should be turned on manually, go to "Settings" -> "Diffusers" tab and check the box for "Enable sequential CPU offload". 
 
 Perhaps MPS users also might be able to run Kandinsky 3 thanks to unified memory (see https://github.com/huggingface/diffusers/issues/6028), but I haven't been able to try it out and confirm this. 
-
-If any ways are found to further optimize Kandinsky 3 inference, I'll apply them.
 
 ### Diffusers
 

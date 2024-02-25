@@ -144,7 +144,7 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### Developing extensions
 
-Appropriate docs will be published after 1.0 release at https://github.com/seruva19/kubin-extensions 
+A brief tutorial might be published after 1.0 release, but currently there are no plans for writing any kind of docs.
 
 ### Changelog
 

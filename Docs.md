@@ -148,7 +148,8 @@ A brief tutorial might be published after 1.0 release, but currently there are n
 
 ### Changelog
 
-Won't be available until release of version 1.0. Before that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.
+Won't be available until release of version 1.0. Before that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.  
+(Upd. 25/02/2024: never mind, some features are now published directly to main)
 
 ### Credits and links
 

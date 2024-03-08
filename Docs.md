@@ -97,7 +97,7 @@ To change it, launch app with command argument --pipeline="native" or change pip
 
 ### System requirements
 
-At default settings, full model does not fit into 8 Gb. If you have a low-end GPU, this is what you can try:
+At default settings, full 2.2 model does not fit into 8 Gb. If you have a low-end GPU, this is what you can try:
 
 * Go to "Settings" - "Diffusers" tab
 
@@ -113,7 +113,7 @@ That should decrease VRAM consumption to somewhere around 2 Gb for 512x512 image
 
 Depending of your computing power, you may try turn on/off specific flags until optimal VRAM/speed ratio will be met.
 
-Note that these settings are covering 2.2 model, some of them may be not applicable to earlier models (2.0 and 2.1).
+Note that these optimizations are implemented only for 2.2 model, and not applicable to earlier models (2.0 and 2.1) or Kandinsky 3.0 (which has its own optimizations, read [above](https://github.com/seruva19/kubin/wiki/Docs/_edit#kandinsky-3))
 
 ### FlashAttention
 
@@ -132,7 +132,7 @@ In colab precompiled wheel is used.
 
 ### xFormers
 
-I haven't tested it extensively. In theory, `pip install xformers` and turning on 'Enable xformers memory efficient attention' flag in Settings should enable it.
+I haven't tested it extensively. In theory, `pip install xformers` and turning on 'Enable xformers memory efficient attention' flag in Settings should enable it. But since torch 2.0 is default now and has its own internal optimizations, I don't think using xFormers is justified, even though some [extensions](https://github.com/seruva19/kubin-extensions) use xFormers.
 
 ### Theme
 
@@ -144,12 +144,12 @@ Dark mode can be forced (as in any other gradio app) by launching URL `http://12
 
 ### Developing extensions
 
-A brief tutorial might be published after 1.0 release, but currently there are no plans for writing any kind of docs.
+A brief tutorial might be published after 1.0 release, but currently there are no plans for writing any kind of docs. API for extensions is not very consistent and is still a subject to change.
 
 ### Changelog
 
-Won't be available until release of version 1.0. Before that, you may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.  
-(Upd. 25/02/2024: never mind, some features are now published directly to main)
+You may want to check [closed pull requests](https://github.com/seruva19/kubin/issues?q=is%3Apr+is%3Aclosed) to track features that are merged from dev branch to main.  
+(Upd. 25/02/2024: nevermind, most features are now published directly to main, because why not)
 
 ### Credits and links
 

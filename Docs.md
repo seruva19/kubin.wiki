@@ -99,20 +99,16 @@ To change it, launch app with command argument --pipeline="native" or change pip
 
 At default settings, full 2.2 model does not fit into 8 Gb. If you have a low-end GPU, this is what you can try:
 
-* Go to "Settings" - "Diffusers" tab
-
+* Go to "Settings" - "Diffusers" tab 
 * Make sure the following checkboxes are turned on:
   * Enable half precision weights
   * Enable sliced attention
-  * Enable sequential CPU offload
-
+  * Enable sequential CPU offload 
 * Another option is to turn on 'Enable prior generation on CPU' 
 * Save settings and restart the app
 
-That should decrease VRAM consumption to somewhere around 2 Gb for 512x512 image (3 Gb for 1024x1024).
-
-Depending of your computing power, you may try turn on/off specific flags until optimal VRAM/speed ratio will be met.
-
+That should decrease VRAM consumption to somewhere around 2 Gb for 512x512 image (3 Gb for 1024x1024). 
+Depending of your computing power, you may try turn on/off specific flags until optimal VRAM/speed ratio will be met. 
 Note that these optimizations are implemented only for 2.2 model, and not applicable to earlier models (2.0 and 2.1) or Kandinsky 3.0 (which has its own optimizations, read [above](https://github.com/seruva19/kubin/wiki/Docs/_edit#kandinsky-3))
 
 ### FlashAttention
@@ -126,8 +122,7 @@ pip install flash-attn
 python src/kubin.py --flash-attention='use'
 ```
 
-Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools. Besides that, it should be as simple as typing `pip wheel flash-attn -w /target_folder` command.
-
+Building flash-attn from source might take a while (20-40 mins) and requires installation of CUDA Toolkit and VS Build Tools. Besides that, it should be as simple as typing `pip wheel flash-attn -w /target_folder` command. 
 In colab precompiled wheel is used.
 
 ### xFormers
@@ -136,11 +131,9 @@ I haven't tested it extensively. In theory, `pip install xformers` and turning o
 
 ### Theme
 
-[Gradio theme](https://gradio.app/theming-guide/) can be changed by setting 'theme' CLI argument (or through GUI, in 'Settings' tab).
-
-<p>The default theme is 'default' (yep). 4 other are 'base', 'glass' , 'monochrome' and 'soft'. </p>
-
-Dark mode can be forced (as in any other gradio app) by launching URL `http://127.0.0.1:7860/?__theme=dark`
+[Gradio theme](https://gradio.app/theming-guide/) can be changed by setting 'theme' CLI argument (or through GUI, in 'Settings' tab).  
+The default theme is 'default' (yep). 4 other are 'base', 'glass' , 'monochrome' and 'soft'.  
+Dark mode can be forced (as in any other gradio app) by launching URL `http://127.0.0.1:7860/?__theme=dark`  
 
 ### Developing extensions
 
